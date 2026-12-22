@@ -819,6 +819,7 @@ fn _parse_git_grep_match_line<'b>(regex: &Regex, line: &'b str) -> Option<GrepLi
         grep_type: GrepType::Classic,
         path: caps.get(1).unwrap().as_str().into(),
         line_number: caps.get(2).and_then(|m| m.as_str().parse().ok()),
+        column_number: None,
         line_type: LineType::Match,
         code: caps.get(3).unwrap().as_str().into(),
         submatches: None,
